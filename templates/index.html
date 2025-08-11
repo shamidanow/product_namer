@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Подбор названия{% endblock %}
+{% block content %}
+<h1>Подбор названия продукта</h1>
+<form action="{{ url_for('process') }}" method="post">
+  <label for="url">URL статьи с описанием</label>
+  <input type="url" id="url" name="url" placeholder="https://example.com/article" required />
+  <button type="submit">Сгенерировать 5 вариантов</button>
+  <p class="muted">Мы загрузим страницу, извлечём описание и попросим модель предложить названия.</p>
+</form>
+{% endblock %}
+
+

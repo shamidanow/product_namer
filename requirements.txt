@@ -1,0 +1,9 @@
+flask>=3.0.0
+openai>=1.30.0
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+tenacity>=8.3.0
+python-dotenv>=1.0.1
+werkzeug>=3.0.0
+gunicorn>=21.2.0
+

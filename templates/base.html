@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Подбор названия{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    a { text-decoration: none; color: #0366d6; }
+    form { display: block; margin: 1rem 0; }
+    label { display: block; margin: 0.5rem 0 0.25rem; }
+    input[type=text], input[type=password], input[type=url] { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 0.5rem 1rem; border: 1px solid #444; background: #fff; border-radius: 4px; cursor: pointer; }
+    .messages { margin: 1rem 0; }
+    .messages .error { color: #b00020; }
+    .messages .success { color: #0a7f2e; }
+    .messages .info { color: #333; }
+    ul { padding-left: 1.25rem; }
+    .muted { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div><a href="{{ url_for('index') }}">Продукт-Неймер</a></div>
+      <nav>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('logout') }}">Выход</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Вход</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <div class="messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul>
+            {% for category, message in messages %}
+              <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <p class="muted">Без JS. Обновление через навигацию и шаблоны.</p>
+  </div>
+</body>
+</html>
+
+

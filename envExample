@@ -1,0 +1,8 @@
+# Пример значений. Заполните в реальном .env (он уже существует у вас).
+OPENAI_API_KEY="sk-..."
+FLASK_SECRET_KEY="change-me-in-production"
+OPENAI_BASE_URL="https://api.proxyapi.ru/openai/v1"
+
+# Пользователь по умолчанию (опционально)
+DEFAULT_USER_EMAIL=""
+DEFAULT_USER_PASSWORD=""
